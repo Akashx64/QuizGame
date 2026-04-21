@@ -1,0 +1,243 @@
+/* ── Light mode colours (default) ─────────────────────── */
+:root {
+    --bg:          #f8fafc;
+    --card:        #ffffff;
+    --text:        #1e293b;
+    --muted:       #64748b;
+    --primary:     #6366f1;
+    --primary-dk:  #4f46e5;
+    --success:     #22c55e;
+    --danger:      #ef4444;
+    --border:      #e2e8f0;
+}
+
+/* ── Dark mode colours (added when body has class "dark") */
+body.dark {
+    --bg:     #0f172a;
+    --card:   #1e293b;
+    --text:   #f1f5f9;
+    --muted:  #94a3b8;
+    --border: #334155;
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+* { box-sizing: border-box; font-family: 'Inter', Arial, sans-serif; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    transition: background 0.3s;
+}
+
+/* ── Navbar ───────────────────────────────────────────── */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.5rem;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo { font-weight: 700; font-size: 1.3rem; color: var(--primary); }
+
+.theme-btn {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* ── Centered card layout ─────────────────────────────── */
+.wrapper {
+    max-width: 560px;
+    margin: 2.5rem auto;
+    padding: 0 1rem;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+}
+
+/* ── Utility: hides an element ────────────────────────── */
+.hide { display: none !important; }
+
+/* ── Setup screen ─────────────────────────────────────── */
+h2 { font-size: 1.3rem; margin-bottom: 1.5rem; line-height: 1.5; }
+
+.label { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.3rem; }
+
+select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.start-btn {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 10px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.start-btn:hover { background: var(--primary-dk); }
+
+/* ── Progress bar ─────────────────────────────────────── */
+.progress-bar-bg {
+    background: var(--bg);
+    border-radius: 99px;
+    height: 6px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+.progress-bar {
+    background: var(--primary);
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.3s;
+}
+
+/* ── Score + progress label row ───────────────────────── */
+.meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+.score-badge {
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    padding: 0.25rem 0.75rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+/* ── Answer buttons (2 columns) ───────────────────────── */
+.btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+    margin: 1.5rem 0;
+}
+
+.ans-btn {
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: border-color 0.15s, background 0.15s;
+}
+.ans-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--bg); }
+.ans-btn:disabled { cursor: not-allowed; opacity: 0.75; }
+
+/* Green for correct, red for wrong */
+.ans-btn.correct { background: var(--success) !important; color: white; border-color: var(--success); }
+.ans-btn.wrong   { background: var(--danger)  !important; color: white; border-color: var(--danger); }
+
+/* ── Next button ──────────────────────────────────────── */
+.next-btn {
+    width: 100%;
+    padding: 0.9rem;
+    border-radius: 10px;
+    border: none;
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    transition: background 0.2s;
+}
+.next-btn:hover { background: var(--primary-dk); }
+
+/* ── Result screen ────────────────────────────────────── */
+.result-icon  { font-size: 3rem; text-align: center; margin-bottom: 0.75rem; }
+
+.result-pct {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-align: center;
+    line-height: 1;
+}
+
+.result-label {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.result-stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.stat-box {
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.stat-correct { background: #dcfce7; }
+.stat-wrong   { background: #fee2e2; }
+body.dark .stat-correct { background: #14532d; }
+body.dark .stat-wrong   { background: #450a0a; }
+
+.stat-num { font-size: 2rem; font-weight: 700; }
+.stat-correct .stat-num { color: var(--success); }
+.stat-wrong   .stat-num { color: var(--danger); }
+.stat-tag { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+
+.result-sub   { text-align: center; color: var(--muted); margin: 0 0 1.5rem; font-size: 0.95rem; }
+
+.replay-btn {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 10px;
+    border: 2px solid var(--primary);
+    background: transparent;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.replay-btn:hover { background: var(--primary); color: white; }
+
+/* ── Mobile friendly ──────────────────────────────────── */
+@media (max-width: 480px) {
+    .btn-grid { grid-template-columns: 1fr; }
+    .card { padding: 1.5rem; }
+}
